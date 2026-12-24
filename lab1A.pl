@@ -1,48 +1,50 @@
 %knowledge base 1
-woman(ria).
-woman(jo).
-woman(yogita).
-playsAirGuitar(jo).
-party.
+player(arjun).
+player(bikash).
+player(suman).
 
+playsFootball(bikash).
+sportsDay.
 
-%knowledge base 2
-happy(yogita).
-listens2Music(ria).
-listens2Music(yogita):-
-    happy(yogita).
-playsAirGuitar(ria):-
-    listens2Music(ria).
-playsAirGuitar(yogita):-
-    listens2Music(yogita).
+%knowledge base 2( rukes with dependencies)
+fit(suman).
+likesSports(arjun).
+likesSports(suman):-
+    fit(suman).
+playsFootball(arjun):-
+    likesSports(arjun).
+playsFootball(suman):-
+    likesSports(suman).
 
-%knowledgw base 3
-happy(vanu).
-listens2Music(bhoj).
-playsAirGuitar(vanu):-
-    listens2Music(vanu),
-    happy(vanu).
-playsAirGuitar(bhoj):-
-    happy(bhoj).
-playsAirGuitar(bhoj):-
-    listens2Music(bhoj).
+%knowledge base 3( rules with multiple conditions)
+fit(rohan).
+likesSports(nischal).
+playsFootball(rohan):-
+    likesSports(rohan),
+    fit(rohan).
+playsFootball(nischal):-
+    fit(nischal).
+playsFootball(nischal):-
+    likesSports(nischal).
 
-%knowledge base 4
-woman(ria).
-woman(jo).
-woman(yogita).
+%knowledge base 4( relationshipl bewteeen playes and coaches)
+player(arjun).
+player(bikash).
+player(suman).
 
-loves(vanu,ria).
-loves(madan,ria).
-loves(pumpkin,honey_bunny).
-loves(honey_bunny,pumpkin).
+supports(rohan,arjun).
+supports(nischal,arjun).
 
-%Kknowledge base 5
-loves(vanu,ria).
-loves(madan,ria).
-loves(pumpkin,honey_bunny).
-loves(honey_bunny,pumpkin).
+supports(karan,dipesh).
+supports(dipesh,karan).
 
-jealous(X,Y):-
-    loves(X,Z), loves(Y,Z).
+%knowledge base 5(rivalry between player)
+supports(rohan,arjun).
+supports(nischal,arjun).
+
+supports(karan,dipesh).
+supports(dipesh,karan).
+rival(X,Y):-
+    supports(X,Z),
+    supports(Y,Z).
 
